@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101613">
+<title>DISCIPLINA — Dashboard personal</title>
+<style>
+:root{--bg:#101613;--surface:#171f1b;--surface2:#202b25;--line:#2d3a32;--text:#edf3ee;--muted:#98a99d;--green:#b8d8c3;--green2:#759d83;--gold:#d7c69a;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#24372b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}.app{max-width:1120px;margin:auto;padding:24px 18px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 2px 28px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #496453;border-radius:14px;display:grid;place-items:center;color:var(--green);font-size:20px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--green);font-weight:800}.brandname{font-size:17px;font-weight:800;letter-spacing:.08em}.datepill{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:var(--muted);font-size:12px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.03;letter-spacing:-.055em;margin:7px 0}.hero p{margin:0;color:var(--muted)}.hero-tag{color:var(--green);font-size:12px;letter-spacing:.12em}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:16px}.maincol,.sidecol{display:grid;gap:16px;align-content:start}
+.card{background:linear-gradient(145deg,rgba(29,41,34,.98),rgba(21,29,25,.98));border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.card h2{font-size:14px;margin:0;font-weight:750}.muted{color:var(--muted)}.small{font-size:12px}
+.overview{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.bigpct{font-size:52px;line-height:1;font-weight:800;letter-spacing:-.06em}.progress{height:9px;border-radius:99px;background:#34443a;overflow:hidden;margin:14px 0 8px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;transition:width .2s}.ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0deg,#34443a 0deg);position:relative}.ring:before{content:"";position:absolute;inset:8px;background:#1a241e;border-radius:50%}.ring span{position:relative;font-weight:800;font-size:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px;border-radius:15px;background:var(--surface2);border:1px solid #314036}.stat strong{display:block;font-size:24px;letter-spacing:-.04em}.stat span{font-size:11px;color:var(--muted)}
+.week{height:145px;display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end}.daybar{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.daybar .track{height:100px;width:100%;display:flex;align-items:end;background:#29362e;border-radius:9px;overflow:hidden}.daybar .fill{width:100%;background:linear-gradient(180deg,var(--green),#729780);border-radius:8px 8px 0 0;min-height:3px}.daybar small{color:var(--muted);font-size:10px}.daybar b{font-size:10px;color:var(--green);font-weight:600}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{text-align:center;color:var(--muted);font-size:10px;padding:3px}.calday{border:1px solid transparent;background:#202c25;color:var(--text);border-radius:10px;min-height:38px;display:grid;place-items:center;font-size:12px;cursor:pointer}.calday.empty{background:transparent;cursor:default}.calday.active{outline:2px solid var(--green)}.calday.done{background:#42634d;color:#eff8f0}.calday.partial{border-color:#779b80;color:var(--green)}.calday.today{box-shadow:inset 0 0 0 1px var(--gold)}
+.habits{display:grid;gap:9px}.workout-list{display:grid;gap:9px}.exercise{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(12,18,14,.18)}.exercise input[type=checkbox]{accent-color:#b8d8c3;width:18px;height:18px;margin-top:3px}.exercise.done .exname{text-decoration:line-through;color:var(--muted)}.exname{font-weight:700;font-size:13px}.exmeta{font-size:11px;color:var(--muted);margin-top:2px}.exfields{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.exfields input{min-width:0;width:100%;background:#202b25;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px;font-size:12px}.training-progress{height:7px;background:#34443a;border-radius:99px;overflow:hidden;margin:12px 0}.training-progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}.habitgroup{border:1px solid var(--line);border-radius:15px;padding:14px;background:rgba(12,18,14,.18)}.habitgroup h3{font-size:12px;margin:0 0 9px;color:var(--green);letter-spacing:.04em}.habit{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(152,169,157,.1);font-size:13px}.habit:first-of-type{border-top:0}.habit input{accent-color:#b8d8c3;width:17px;height:17px}.habit.done span{text-decoration:line-through;color:var(--muted)}
+input[type=date],textarea{width:100%;background:#202b25;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px;outline:none}textarea{resize:vertical;min-height:66px;margin:6px 0 12px}label.field{display:block;color:var(--muted);font-size:11px;margin-top:8px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}button.action{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#26352c;color:var(--text);font-weight:700;font-size:12px;cursor:pointer}button.action.primary{background:var(--green);color:#142019;border-color:var(--green)}button.action:hover{filter:brightness(1.08)}
+.goalbox{background:#202b25;border-radius:14px;padding:13px;border:1px solid var(--line)}.goalbox p{margin:0;color:var(--muted);font-size:12px}.status{color:var(--green);font-size:12px;min-height:20px;margin-top:9px}
+footer{text-align:center;color:#718278;font-size:11px;padding-top:25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.sidecol{grid-row:1}.overview{grid-template-columns:1fr auto}.app{padding:16px 13px 40px}.card{padding:16px}.stats{gap:7px}.stat{padding:11px}.datepill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="mark">✳</div><div><div class="eyebrow">MI ESPACIO PERSONAL</div><div class="brandname">DISCIPLINA</div></div></div>
+  <div class="datepill" id="todayLabel">TU PROGRESO, DÍA A DÍA</div>
+</header>
+<section class="hero">
+  <div><div class="hero-tag">CONSTANCIA SOBRE PERFECCIÓN</div><h1>Haz que hoy<br>cuente.</h1><p>Un espacio para organizarte, cumplir y avanzar.</p></div>
+</section>
+
+<div class="layout">
+  <div class="maincol">
+    <section class="card">
+      <div class="cardhead"><h2>Resumen del día</h2><span class="small muted" id="count">0 / 15 hábitos</span></div>
+      <div class="overview"><div><div class="bigpct" id="percent">0%</div><div class="muted small">de tus hábitos completados</div><div class="progress"><div class="bar" id="bar"></div></div><div class="small muted" id="message">Empieza con algo pequeño.</div></div><div class="ring" id="ring"><span id="ringText">0%</span></div></div>
+    </section>
+
+    <section class="card">
+      <div class="cardhead"><h2>Tu semana</h2><span class="small muted">Últimos 7 días</span></div>
+      <div class="week" id="week"></div>
+    </section>
+
+    <section class="card">
+      <div class="cardhead"><h2>Hábitos del día</h2><span class="small muted">Marca lo que completes</span></div>
+      <div class="habits">
+        <div class="habitgroup"><h3>01 — MAÑANA</h3>
+          <label class="habit"><input type="checkbox"><span>Levantarme a mi hora</span></label>
+          <label class="habit"><input type="checkbox"><span>Arreglarme y desayunar</span></label>
+          <label class="habit"><input type="checkbox"><span>Preparar mis cosas</span></label>
+        </div>
+        <div class="habitgroup"><h3>02 — ESCUELA Y GIMNASIO</h3>
+          <label class="habit"><input type="checkbox"><span>Cumplir mis actividades escolares</span></label>
+          <label class="habit"><input type="checkbox"><span>Ir al gimnasio (según mi rutina)</span></label>
+          <label class="habit"><input type="checkbox"><span>Entrenar con buena técnica</span></label>
+        </div>
+        <div class="habitgroup"><h3>03 — DESARROLLO PERSONAL</h3>
+          <label class="habit"><input type="checkbox"><span>Estudiar 2 horas</span></label>
+          <label class="habit"><input type="checkbox"><span>Practicar guitarra 30 minutos</span></label>
+          <label class="habit"><input type="checkbox"><span>Hacer mis labores de casa</span></label>
+          <label class="habit"><input type="checkbox"><span>Ordenar mi habitación</span></label>
+          <label class="habit"><input type="checkbox"><span>Preparar mis cosas para mañana</span></label>
+        </div>
+        <div class="habitgroup"><h3>04 — CUIDADO PERSONAL</h3>
+          <label class="habit"><input type="checkbox"><span>Comer durante el día</span></label>
+          <label class="habit"><input type="checkbox"><span>Tomar agua</span></label>
+          <label class="habit"><input type="checkbox"><span>Tomarme un tiempo para descansar</span></label>
+          <label class="habit"><input type="checkbox"><span>Acostarme a mi hora</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="trainingCard">
+      <div class="cardhead"><h2>Mi entrenamiento</h2><span class="small muted" id="workoutDay">Rutina del día</span></div>
+      <div class="small muted" id="workoutFocus">Los ejercicios cambian automáticamente según la fecha seleccionada.</div>
+      <div class="training-progress"><span id="trainingBar"></span></div>
+      <div class="cardhead"><span class="small muted" id="trainingCount">0 ejercicios completados</span><span class="small muted" id="trainingTotal"></span></div>
+      <div class="workout-list" id="workoutList"></div>
+      <div class="status" id="trainingStatus">Marca cada ejercicio al terminarlo. Tus registros se guardan por fecha.</div>
+    </section>
+
+    <section class="card">
+      <div class="cardhead"><h2>Revisión personal</h2><span class="small muted">Cierra el día con intención</span></div>
+      <label class="field" for="good">¿Qué hice bien hoy?</label><textarea id="good" placeholder="Algo que hoy sí logré..."></textarea>
+      <label class="field" for="better">¿Qué puedo mejorar?</label><textarea id="better" placeholder="Mañana puedo intentar..."></textarea>
+      <label class="field" for="goal">Mi objetivo para mañana</label><textarea id="goal" placeholder="Mi siguiente paso..."></textarea>
+      <div class="btnrow"><button class="action primary" id="save">Guardar mi día</button><button class="action" id="copy">Copiar resumen</button><button class="action" id="clear">Reiniciar este día</button></div>
+      <div class="status" id="status"></div>
+    </section>
+  </div>
+
+  <aside class="sidecol">
+    <section class="card">
+      <div class="cardhead"><h2>Tu avance</h2><span class="small muted">Estadísticas</span></div>
+      <div class="stats">
+        <div class="stat"><strong id="streak">0</strong><span>🔥 Racha</span></div>
+        <div class="stat"><strong id="best">0%</strong><span>★ Mejor día</span></div>
+        <div class="stat"><strong id="active">0</strong><span>✓ Días activos</span></div>
+      </div>
+      <p class="small muted" style="margin:12px 0 0">La racha cuenta días con al menos 70% de hábitos completados.</p>
+    </section>
+    <section class="card">
+      <div class="cardhead"><h2>Calendario</h2><span class="small muted" id="monthLabel"></span></div>
+      <label class="field" for="day">Selecciona una fecha</label><input type="date" id="day">
+      <div class="calendar" id="calendar" style="margin-top:13px"></div>
+      <p class="small muted">Verde: día con 70% o más. Borde verde: empezaste el registro. Selecciona un día para consultar o editarlo.</p>
+    </section>
+    <section class="card">
+      <div class="cardhead"><h2>Meta de la semana</h2><span>🎯</span></div>
+      <div class="goalbox"><p>Mi enfoque principal esta semana:</p><label class="field" for="weeklyGoal">Escribe tu meta</label><textarea id="weeklyGoal" placeholder="Ej. mantener mi horario y estudiar con constancia..." style="margin-bottom:0"></textarea></div>
+      <div class="status" id="goalStatus"></div>
+    </section>
+    <section class="card">
+      <div class="cardhead"><h2>Una idea para recordar</h2>✦</div>
+      <p style="font-size:16px;line-height:1.6;margin:0">No necesitas tener un día perfecto. Necesitas volver a intentarlo y cuidar el ritmo que puedes mantener.</p>
+    </section>
+  </aside>
+</div>
+<footer>DISCIPLINA · Un día a la vez.</footer>
+</div>
+<script>
+const dateEl=document.getElementById('day'), boxes=[...document.querySelectorAll('.habit input')], fields=['good','better','goal'], total=boxes.length;
+const now=new Date(), todayISO=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);dateEl.value=todayISO;
+document.getElementById('todayLabel').textContent=now.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+const storageKey=d=>'disciplina-v3-'+d;
+const workouts={
+  1:{name:'LUNES',focus:'Bíceps + tríceps + pecho',items:[['Curl inclinado con mancuernas','3 × 10–12'],['Curl predicador','2 × 10–12'],['Extensión de tríceps en polea','3 × 10–15'],['Extensión sobre la cabeza','2 × 12–15'],['Press banca','3 × 8–10'],['Press inclinado con mancuernas','3 × 10–12'],['Aperturas en máquina','2 × 15']]},
+  2:{name:'MARTES',focus:'Pierna + glúteo',items:[['Hack squat','3 × 10–12'],['Peso muerto rumano','3 × 10'],['Prensa','2 × 12'],['Curl femoral','3 × 12–15'],['Extensión de cuádriceps','2 × 15'],['Hip thrust','3 × 10–12'],['Pantorrilla','3 × 15']]},
+  3:{name:'MIÉRCOLES',focus:'Bíceps + espalda',items:[['Curl martillo','3 × 10–12'],['Curl unilateral en polea','2 × 12–15'],['Remo con pecho apoyado','3 × 10'],['Jalón al pecho','3 × 10–12'],['Remo en polea baja','2 × 12'],['Pullover en polea','2 × 15'],['Reverse pec deck','3 × 15–20']]},
+  4:{name:'JUEVES',focus:'Tríceps + pecho + hombros',items:[['Extensión sobre la cabeza','3 × 12'],['Extensión de tríceps con cuerda','2 × 12–15'],['Press inclinado en máquina','3 × 10'],['Press convergente','2 × 12'],['Aperturas en máquina','2 × 15'],['Elevaciones laterales','3 × 15–20'],['Press de hombro en máquina','2 × 12']]},
+  5:{name:'VIERNES',focus:'Bíceps + tríceps + espalda',items:[['Curl predicador','2 × 12'],['Curl martillo','2 × 12'],['Extensión de tríceps en polea','2 × 12–15'],['Extensión sobre la cabeza','2 × 12–15'],['Remo unilateral','2 × 12'],['Jalón neutro','2 × 12']]},
+  6:{name:'SÁBADO',focus:'Pierna',items:[['Prensa','3 × 12'],['Hack squat','2 × 10–12'],['Búlgara','2 × 10'],['Curl femoral','3 × 12–15'],['Extensión de cuádriceps','2 × 15'],['Pantorrilla','3 × 15']]},
+  0:{name:'DOMINGO',focus:'Descanso',items:[]}
+};
+function workoutForDate(){return workouts[new Date(dateEl.value+'T12:00:00').getDay()]}
+function renderWorkout(){const w=workoutForDate(),data=get(),saved=data.workout||{};document.getElementById('workoutDay').textContent=w.name;document.getElementById('workoutFocus').textContent=w.focus;const list=document.getElementById('workoutList');list.innerHTML='';if(!w.items.length){list.innerHTML='<div class="goalbox"><strong>Hoy toca recuperar.</strong><p>Descanso también forma parte del progreso. Puedes registrar el día sin entrenamiento.</p></div>';document.getElementById('trainingCount').textContent='Día de descanso';document.getElementById('trainingTotal').textContent='';document.getElementById('trainingBar').style.width='0%';return}let done=0;w.items.forEach((it,i)=>{const v=saved[i]||{},row=document.createElement('div');row.className='exercise'+(v.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=!!v.done;check.setAttribute('aria-label','Marcar '+it[0]+' como completado');const body=document.createElement('div'),name=document.createElement('div'),meta=document.createElement('div'),fields=document.createElement('div'),weight=document.createElement('input'),reps=document.createElement('input');name.className='exname';name.textContent=it[0];meta.className='exmeta';meta.textContent=it[1];fields.className='exfields';weight.placeholder='Peso usado';weight.inputMode='decimal';weight.value=v.weight||'';reps.placeholder='Reps realizadas';reps.inputMode='numeric';reps.value=v.reps||'';fields.append(weight,reps);body.append(name,meta,fields);row.append(check,body);list.append(row);if(v.done)done++;const update=()=>{let current=get();current.workout=current.workout||{};current.workout[i]={done:check.checked,weight:weight.value,reps:reps.value};localStorage.setItem(storageKey(dateEl.value),JSON.stringify(current));row.classList.toggle('done',check.checked);renderWorkoutProgress()};check.addEventListener('change',update);weight.addEventListener('change',update);reps.addEventListener('change',update)});renderWorkoutProgress()}
+function renderWorkoutProgress(){const w=workoutForDate(),saved=get().workout||{},total=w.items.length,done=w.items.filter((_,i)=>saved[i]?.done).length;document.getElementById('trainingCount').textContent=total?`${done} / ${total} ejercicios completados`:'Día de descanso';document.getElementById('trainingTotal').textContent=total?`${Math.round(done/total*100)}%`:'';document.getElementById('trainingBar').style.width=total?(done/total*100)+'%':'0%'}
+function get(d=dateEl.value){try{return JSON.parse(localStorage.getItem(storageKey(d)))||{}}catch{return{}}}
+function records(){let r={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.startsWith('disciplina-v3-')){try{r[k.slice(14)]=JSON.parse(localStorage.getItem(k))||{}}catch{}}}return r}
+function pct(data){return Math.round((data.checks||[]).filter(Boolean).length/total*100)}
+function save(show=false){let previous=get();let data={checks:boxes.map(x=>x.checked),fields:{},workout:previous.workout||{}};fields.forEach(id=>data.fields[id]=document.getElementById(id).value);localStorage.setItem(storageKey(dateEl.value),JSON.stringify(data));render();if(show)document.getElementById('status').textContent='✓ Registro guardado en este dispositivo.'}
+function load(){let d=get();boxes.forEach((x,i)=>x.checked=!!d.checks?.[i]);fields.forEach(id=>document.getElementById(id).value=d.fields?.[id]||'');document.getElementById('status').textContent='';render();renderWorkout()}
+function render(){let n=boxes.filter(x=>x.checked).length,p=Math.round(n/total*100);document.getElementById('percent').textContent=p+'%';document.getElementById('ringText').textContent=p+'%';document.getElementById('count').textContent=n+' / '+total+' hábitos';document.getElementById('bar').style.width=p+'%';document.getElementById('ring').style.background=`conic-gradient(var(--green) ${p*3.6}deg,#34443a 0deg)`;document.getElementById('message').textContent=p===100?'Día completado. Excelente trabajo.':p>=70?'Buen avance. Mantén un ritmo sostenible.':p?'Cada pequeño avance cuenta.':'Empieza con una actividad a la vez.';boxes.forEach(x=>x.closest('.habit').classList.toggle('done',x.checked));renderStats()}
+function renderStats(){let r=records(),ds=Object.keys(r).sort(),best=ds.reduce((m,d)=>Math.max(m,pct(r[d])),0),active=ds.filter(d=>pct(r[d])>0).length;document.getElementById('best').textContent=best+'%';document.getElementById('active').textContent=active;let streak=0,c=new Date(todayISO+'T12:00:00');while(true){let d=new Date(c);d.setDate(c.getDate()-streak);let iso=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);if(r[iso]&&pct(r[iso])>=70)streak++;else break}document.getElementById('streak').textContent=streak;
+let selected=new Date(dateEl.value+'T12:00:00'),y=selected.getFullYear(),m=selected.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();document.getElementById('monthLabel').textContent=selected.toLocaleDateString('es-MX',{month:'long',year:'numeric'});let cal=document.getElementById('calendar');cal.innerHTML='';['L','M','X','J','V','S','D'].forEach(x=>{let e=document.createElement('div');e.className='weekday';e.textContent=x;cal.append(e)});for(let i=0;i<offset;i++){let e=document.createElement('div');e.className='calday empty';cal.append(e)}for(let day=1;day<=days;day++){let iso=`${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,v=r[iso]?pct(r[iso]):0,e=document.createElement('button');e.className='calday'+(v>=70?' done':v>0?' partial':'')+(iso===dateEl.value?' active':'')+(iso===todayISO?' today':'');e.textContent=day;e.onclick=()=>{dateEl.value=iso;load()};cal.append(e)}
+let week=document.getElementById('week');week.innerHTML='';for(let i=6;i>=0;i--){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);let iso=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10),v=r[iso]?pct(r[iso]):0,col=document.createElement('div');col.className='daybar';let val=document.createElement('b');val.textContent=v?v+'%':'';let track=document.createElement('div');track.className='track';let fill=document.createElement('div');fill.className='fill';fill.style.height=Math.max(v,2)+'%';track.append(fill);let lab=document.createElement('small');lab.textContent=d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','');col.append(val,track,lab);week.append(col)}}
+boxes.forEach(x=>x.addEventListener('change',()=>save()));fields.forEach(id=>document.getElementById(id).addEventListener('input',()=>save()));dateEl.addEventListener('change',load);document.getElementById('save').onclick=()=>save(true);document.getElementById('clear').onclick=()=>{if(confirm('¿Desmarcar todos los hábitos de esta fecha?')){boxes.forEach(x=>x.checked=false);save(true)}};
+document.getElementById('copy').onclick=async()=>{let n=boxes.filter(x=>x.checked).length,t=`DISCIPLINA — ${dateEl.value}\nProgreso: ${Math.round(n/total*100)}%\n\n${boxes.map(x=>(x.checked?'[x] ':'[ ] ')+x.nextElementSibling.textContent).join('\n')}\n\n¿Qué hice bien?: ${document.getElementById('good').value}\n¿Qué mejorar?: ${document.getElementById('better').value}\nObjetivo: ${document.getElementById('goal').value}`;try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='✓ Resumen copiado.'}catch{document.getElementById('status').textContent='No se pudo copiar en este navegador.'}};
+const wg=document.getElementById('weeklyGoal');wg.value=localStorage.getItem('disciplina-weekly-goal')||'';wg.addEventListener('input',()=>{localStorage.setItem('disciplina-weekly-goal',wg.value);document.getElementById('goalStatus').textContent='✓ Meta semanal guardada.'});load();
+</script>
+</body>
+</html>
